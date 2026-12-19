@@ -1,0 +1,55 @@
+package com.example.svkos.ui.components
+
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.svkos.ui.theme.NeonGreen
+import com.example.svkos.ui.theme.SecondaryTextDark
+
+@Composable
+fun Header(secondary: Color = SecondaryTextDark) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column {
+            Text(
+                "SVK",
+                color = NeonGreen,
+                fontSize = 25.sp,
+                fontWeight = FontWeight.Black,
+                letterSpacing = 3.sp
+            )
+
+            Text(
+                "PERSONAL SYSTEM",
+                color = secondary,
+                fontSize = 9.sp,
+                letterSpacing = 2.sp
+            )
+        }
+
+        Text(
+            "SYSTEM ONLINE",
+            color = NeonGreen,
+            fontSize = 9.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier
+                .border(
+                    1.dp,
+                    NeonGreen.copy(alpha = 0.5f),
+                    RoundedCornerShape(30.dp)
+                )
+                .padding(horizontal = 13.dp, vertical = 7.dp)
+        )
+    }
+}
