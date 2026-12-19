@@ -11,11 +11,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.svkos.ui.theme.NeonGreen
-import com.example.svkos.ui.theme.SecondaryTextDark
+import com.example.svkos.ui.theme.CyberOrange
+import com.example.svkos.ui.theme.SecondaryText
 
 @Composable
-fun Header(secondary: Color = SecondaryTextDark) {
+fun Header(secondary: Color = SecondaryText, accent: Color = CyberOrange) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -23,15 +23,15 @@ fun Header(secondary: Color = SecondaryTextDark) {
     ) {
         Column {
             Text(
-                "SVK",
-                color = NeonGreen,
-                fontSize = 25.sp,
+                "SVK OS",
+                color = accent,
+                fontSize = 24.sp,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 3.sp
             )
 
             Text(
-                "PERSONAL SYSTEM",
+                "CYBER EDITION",
                 color = secondary,
                 fontSize = 9.sp,
                 letterSpacing = 2.sp
@@ -39,14 +39,14 @@ fun Header(secondary: Color = SecondaryTextDark) {
         }
 
         Text(
-            "SYSTEM ONLINE",
-            color = NeonGreen,
+            "CYBER ONLINE",
+            color = accent,
             fontSize = 9.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
                 .border(
                     1.dp,
-                    NeonGreen.copy(alpha = 0.5f),
+                    accent.copy(alpha = 0.5f),
                     RoundedCornerShape(30.dp)
                 )
                 .padding(horizontal = 13.dp, vertical = 7.dp)

@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#111714"
+    android:background="#111111"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -10,7 +10,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="SVK OS — BATTERY"
-        android:textColor="#8B9690"
+        android:textColor="#A7A7A7"
         android:textSize="10sp"
         android:letterSpacing="0.2" />
 
@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="100%"
-        android:textColor="#B7FF45"
+        android:textColor="#FF7626"
         android:textSize="32sp"
         android:textStyle="bold" />
 
@@ -28,7 +28,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Remaining Power"
+        android:text="Cyber Power"
         android:textColor="#FFFFFF"
         android:textSize="12sp" />
 

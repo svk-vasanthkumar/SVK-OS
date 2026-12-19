@@ -15,13 +15,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.svkos.lockscreen.LockScreenCompanionCard
 import com.example.svkos.system.NetworkManager
 import com.example.svkos.system.StorageManager
 import com.example.svkos.ui.components.Header
 import com.example.svkos.ui.components.InfoCard
 import com.example.svkos.ui.components.ScreenContainer
-import com.example.svkos.ui.theme.NeonOrange
-import com.example.svkos.ui.theme.SecondaryTextDark
+import com.example.svkos.ui.theme.BrightAmber
+import com.example.svkos.ui.theme.SecondaryText
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -59,9 +60,9 @@ fun HomeScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
         ) {
-            Header(secondary)
+            Header(secondary, accentColor)
 
-            Spacer(Modifier.height(35.dp))
+            Spacer(Modifier.height(25.dp))
 
             Text(
                 "WELCOME BACK,",
@@ -79,7 +80,17 @@ fun HomeScreen(
                 fontWeight = FontWeight.Bold
             )
 
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(20.dp))
+
+            // Lock Screen Companion Card
+            LockScreenCompanionCard(
+                cardColor = cardColor,
+                primaryText = primaryText,
+                secondary = secondary,
+                accentColor = accentColor
+            )
+
+            Spacer(Modifier.height(20.dp))
 
             Box(
                 modifier = Modifier
@@ -87,24 +98,24 @@ fun HomeScreen(
                     .background(
                         Brush.linearGradient(
                             listOf(
-                                Color(0xFF172319),
-                                Color(0xFF101713),
-                                Color(0xFF17120D)
+                                Color(0xFF1E140E),
+                                Color(0xFF140F0B),
+                                Color(0xFF1E1711)
                             )
                         ),
                         RoundedCornerShape(25.dp)
                     )
                     .border(
                         1.dp,
-                        Color.White.copy(alpha = 0.08f),
+                        accentColor.copy(alpha = 0.2f),
                         RoundedCornerShape(25.dp)
                     )
                     .padding(23.dp)
             ) {
                 Column {
                     Text(
-                        "CURRENT TIME",
-                        color = SecondaryTextDark,
+                        "CYBER TIME",
+                        color = SecondaryText,
                         fontSize = 10.sp,
                         letterSpacing = 3.sp
                     )
@@ -152,7 +163,7 @@ fun HomeScreen(
             InfoCard(
                 "NETWORK STATUS",
                 networkStatus.displayText,
-                NeonOrange,
+                BrightAmber,
                 cardColor,
                 secondary
             )
@@ -160,7 +171,7 @@ fun HomeScreen(
             Spacer(Modifier.height(12.dp))
 
             InfoCard(
-                "SYSTEM STATUS",
+                "CYBER SYSTEM STATUS",
                 "SVK OS Operational",
                 accentColor,
                 cardColor,

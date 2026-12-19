@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#111714"
+    android:background="#111111"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -10,8 +10,8 @@
         android:id="@+id/widget_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="SVK OS — TIME"
-        android:textColor="#8B9690"
+        android:text="SVK OS CYBER — TIME"
+        android:textColor="#A7A7A7"
         android:textSize="10sp"
         android:letterSpacing="0.2" />
 
@@ -21,7 +21,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="12:00"
-        android:textColor="#B7FF45"
+        android:textColor="#FF7626"
         android:textSize="36sp"
         android:textStyle="bold" />
 
@@ -30,7 +30,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="SVK OS Widget"
+        android:text="Cyber Edition"
         android:textColor="#FFFFFF"
         android:textSize="12sp" />
 

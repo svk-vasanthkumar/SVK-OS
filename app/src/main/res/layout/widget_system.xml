@@ -2,15 +2,15 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#111714"
+    android:background="#111111"
     android:orientation="vertical"
     android:padding="16dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="SVK OS — SYSTEM"
-        android:textColor="#8B9690"
+        android:text="SVK OS — CYBER SYSTEM"
+        android:textColor="#A7A7A7"
         android:textSize="10sp"
         android:letterSpacing="0.2" />
 
@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="Realme P1"
-        android:textColor="#FF8A35"
+        android:textColor="#FF9B45"
         android:textSize="18sp"
         android:textStyle="bold" />
 
@@ -29,8 +29,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="System Operational"
-        android:textColor="#B7FF45"
+        android:text="Cyber Engine Active"
+        android:textColor="#FF7626"
         android:textSize="12sp" />
 
 </LinearLayout>

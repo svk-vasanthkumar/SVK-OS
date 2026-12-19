@@ -10,21 +10,21 @@ import androidx.compose.ui.graphics.Color
 @Composable
 fun SVKOSTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    accentColor: Color = NeonGreen,
+    accentColor: Color = CyberOrange,
     content: @Composable () -> Unit
 ) {
     val darkScheme = darkColorScheme(
         primary = accentColor,
-        secondary = NeonOrange,
-        background = DarkBackground,
-        surface = DarkCardColor,
-        onBackground = DarkPrimaryText,
-        onSurface = DarkPrimaryText
+        secondary = BrightAmber,
+        background = DeepBlack,
+        surface = DarkSurface,
+        onBackground = PrimaryText,
+        onSurface = PrimaryText
     )
 
     val lightScheme = lightColorScheme(
         primary = accentColor,
-        secondary = NeonOrange,
+        secondary = BrightAmber,
         background = LightBackground,
         surface = LightCardColor,
         onBackground = LightPrimaryText,

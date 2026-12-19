@@ -7,6 +7,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.sp
+import com.example.svkos.ui.theme.CyberOrange
 
 @Composable
 fun SVKBottomNavigation(
@@ -14,11 +15,11 @@ fun SVKBottomNavigation(
     onTabSelected: (Int) -> Unit,
     containerColor: Color,
     secondaryColor: Color,
-    accentColor: Color
+    accentColor: Color = CyberOrange
 ) {
     NavigationBar(containerColor = containerColor) {
-        val tabs = listOf("Home", "System", "Apps", "Security", "Theme", "Settings")
-        val icons = listOf("⌂", "◈", "⊞", "🛡", "🎨", "⚙")
+        val tabs = listOf("Home", "Studio", "Apps", "System", "Security", "Settings")
+        val icons = listOf("⌂", "⚡", "⊞", "◈", "🛡", "⚙")
 
         tabs.forEachIndexed { index, title ->
             NavigationBarItem(
@@ -27,7 +28,7 @@ fun SVKBottomNavigation(
                 icon = {
                     Text(icons[index], fontSize = 18.sp)
                 },
-                label = { Text(title, fontSize = 10.sp) },
+                label = { Text(title, fontSize = 9.sp) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = accentColor,
                     selectedTextColor = accentColor,

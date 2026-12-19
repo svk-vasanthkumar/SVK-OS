@@ -33,6 +33,9 @@ fun AppDrawerScreen(
     primaryText: Color,
     secondary: Color,
     accentColor: Color,
+    gridDensity: String = "4x4",
+    iconScale: Float = 1.0f,
+    showLabels: Boolean = true,
     viewModel: LauncherViewModel = remember { LauncherViewModel() }
 ) {
     val context = LocalContext.current
@@ -41,6 +44,14 @@ fun AppDrawerScreen(
 
     LaunchedEffect(Unit) {
         viewModel.loadInstalledApps(context)
+    }
+
+    val columnsCount = remember(gridDensity) {
+        when (gridDensity) {
+            "5x5", "5x6" -> 5
+            "6x6" -> 6
+            else -> 4
+        }
     }
 
     val filteredApps = remember(appList, searchQuery) {
@@ -53,11 +64,11 @@ fun AppDrawerScreen(
 
     ScreenContainer(background) {
         Column(modifier = Modifier.fillMaxSize()) {
-            Header(secondary)
+            Header(secondary, accentColor)
             Spacer(Modifier.height(18.dp))
 
             Text(
-                "APPLICATIONS",
+                "APPLICATIONS (${filteredApps.size})",
                 color = primaryText,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold
@@ -93,16 +104,18 @@ fun AppDrawerScreen(
                 }
             } else {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(4),
+                    columns = GridCells.Fixed(columnsCount),
                     contentPadding = PaddingValues(vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    items(filteredApps) { app ->
+                    items(filteredApps, key = { it.packageName }) { app ->
                         AppGridItem(
                             app = app,
                             textColor = primaryText,
+                            iconScale = iconScale,
+                            showLabel = showLabels,
                             onClick = {
                                 viewModel.launchApp(context, app.packageName)
                             }
@@ -118,11 +131,15 @@ fun AppDrawerScreen(
 private fun AppGridItem(
     app: AppInfo,
     textColor: Color,
+    iconScale: Float,
+    showLabel: Boolean,
     onClick: () -> Unit
 ) {
     val bitmap = remember(app.icon) {
         drawableToBitmap(app.icon)
     }
+
+    val iconSize = (48 * iconScale).dp
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -133,19 +150,21 @@ private fun AppGridItem(
         Image(
             bitmap = bitmap.asImageBitmap(),
             contentDescription = app.appName,
-            modifier = Modifier.size(52.dp)
+            modifier = Modifier.size(iconSize)
         )
 
-        Spacer(Modifier.height(6.dp))
+        if (showLabel) {
+            Spacer(Modifier.height(4.dp))
 
-        Text(
-            text = app.appName,
-            color = textColor,
-            fontSize = 11.sp,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+            Text(
+                text = app.appName,
+                color = textColor,
+                fontSize = 10.sp,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
 
